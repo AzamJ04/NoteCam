@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteCam Lite - Overlay Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>NoteCam Lite</h1>
+            <p>Upload an image, fill in details, and generate a customized NoteCam-style overlay.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Side: Inputs & Actions -->
+            <section class="control-panel">
+                <div class="card upload-section">
+                    <h2>1. Select Image</h2>
+                    <label for="image-upload" class="btn btn-primary btn-upload">
+                        Upload Image
+                    </label>
+                    <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                    <div id="file-info" class="file-info">No image uploaded yet.</div>
+                </div>
+
+                <div class="card form-section">
+                    <h2>2. Enter Overlay Details</h2>
+                    <form id="overlay-form">
+                        <div class="form-group">
+                            <label for="latitude">Latitude</label>
+                            <input type="text" id="latitude" placeholder="e.g. 25.978453" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">Longitude</label>
+                            <input type="text" id="longitude" placeholder="e.g. 79.983757" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="elevation">Elevation</label>
+                            <input type="text" id="elevation" placeholder="e.g. 147.68±4.48 m" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="accuracy">Accuracy</label>
+                            <input type="text" id="accuracy" placeholder="e.g. 3.59 m" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <input type="text" id="time" placeholder="e.g. 29-06-2026 12:51" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="note">Note</label>
+                            <input type="text" id="note" placeholder="e.g. kurara" required>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" id="btn-generate" class="btn btn-success" disabled>Generate Image</button>
+                </div>
+            </section>
+
+            <!-- Right Side: Previews & Download -->
+            <section class="preview-panel">
+                <div class="card preview-card">
+                    <h2>Original Image</h2>
+                    <div class="preview-container">
+                        <img id="img-original-preview" class="image-preview" alt="Original preview will display here">
+                        <div id="original-placeholder" class="placeholder-text">Please upload an image from the control panel.</div>
+                    </div>
+                </div>
+
+                <div class="card preview-card">
+                    <h2>Generated Image</h2>
+                    <div class="preview-container">
+                        <img id="img-generated-preview" class="image-preview" alt="Generated preview will display here">
+                        <div id="generated-placeholder" class="placeholder-text">Click "Generate Image" to see the output.</div>
+                    </div>
+                    <div id="download-hint" class="mobile-tip" style="display: none;">
+                        <strong>Tip for Mobile Users:</strong> If the download button doesn't start automatically on your device (e.g., iPhone/iPad), simply long-press (tap and hold) the image above and select <strong>"Save to Photos"</strong>.
+                    </div>
+                    <div class="download-section">
+                        <button type="button" id="btn-download" class="btn btn-download" disabled>Download Image</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden canvas for rendering image overlay at full resolution -->
+    <canvas id="hidden-canvas" style="display: none;"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
